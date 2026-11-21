@@ -325,6 +325,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.gofincalc.com/youth/</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.gofincalc.com/calculators/</loc>
     <lastmod>2026-09-20</lastmod>
     <changefreq>weekly</changefreq>
