@@ -1,0 +1,206 @@
+/* 청년파일럿 통합 화면 스타일. 자산파일럿 /youth/youth.css 의 변수(--card, --ink …)를 그대로 쓰고,
+   유스픽에서 가져온 화면(시뮬레이터·캘린더)은 #ypApp 안으로 범위를 좁혀 다른 페이지에 영향이 없게 한다. */
+#ypApp{--sub:var(--ink2);--mute:var(--ink3);--soft:var(--brand-soft);--base:#8b95a1;--on-ink:#fff;
+  --ok-bg:#e1f5ea;--ok-ink:#0f6b42;--ask-bg:#fff1cc;--ask-ink:#7a5300;--no-bg:#fde8e8;--no-ink:#9b1c1c;--warn-bg:#fff7e0;--warn-ink:#6b4a00;--panel:#fafafc}
+html[data-theme="dark"] #ypApp{--on-ink:#14161c;--ok-bg:rgba(52,168,107,.18);--ok-ink:#7fe0ad;--ask-bg:rgba(240,165,0,.18);--ask-ink:#ffd36b;--no-bg:rgba(239,68,68,.18);--no-ink:#ff9b9b;--warn-bg:rgba(240,165,0,.14);--warn-ink:#ffd36b;--panel:#1c222b}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) #ypApp{--on-ink:#14161c;--ok-bg:rgba(52,168,107,.18);--ok-ink:#7fe0ad;--ask-bg:rgba(240,165,0,.18);--ask-ink:#ffd36b;--no-bg:rgba(239,68,68,.18);--no-ink:#ff9b9b;--warn-bg:rgba(240,165,0,.14);--warn-ink:#ffd36b;--panel:#1c222b}}
+#ypApp [hidden]{display:none!important}
+
+/* 탭 */
+.yp-tabs{position:sticky;top:61px;z-index:9;display:flex;gap:6px;overflow-x:auto;padding:10px clamp(16px,5vw,72px);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.yp-tabs::-webkit-scrollbar{display:none}
+.yp-tabs a{flex:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;color:var(--ink2);border:1px solid transparent}
+.yp-tabs a:hover{color:var(--ink)}
+.yp-tabs a[aria-current]{background:var(--ink);color:var(--card)}
+.yp-tabs a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+body:not([data-view="home"]) .y-hero{display:none}
+.yp-view{max-width:760px;margin:0 auto;padding:24px clamp(16px,4vw,32px) 56px}
+.y-wrap-in{margin-top:8px}
+.y-hero{min-height:calc(100vh - 118px)}
+
+/* 공통 */
+.yp-title{margin:8px 0 8px;font-size:28px;font-weight:800;letter-spacing:-0.04em;line-height:1.25}
+.yp-lead{margin:0 0 20px;font-size:15px;line-height:1.7;color:var(--ink2);word-break:keep-all}
+.yp-h{margin:18px 0 8px;font-size:21px;font-weight:800;letter-spacing:-0.03em}
+.yp-h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:34px 0 8px;font-size:20px;font-weight:800;letter-spacing:-0.03em}
+.yp-h2 small{font-size:12.5px;font-weight:600;color:var(--ink3)}
+.yp-h3{margin:22px 0 4px;font-size:16px}
+.yp-note,.yp-hint{margin:8px 0 12px;font-size:12.5px;line-height:1.7;color:var(--ink3)}
+.yp-note a,.yp-hint a{color:var(--brand)}
+.yp-muted{margin:6px 0 14px;font-size:13.5px;color:var(--ink2)}
+.yp-empty{margin:12px 0;padding:16px;border-radius:14px;background:var(--panel);font-size:14px;color:var(--ink2)}
+.yp-back{display:inline-block;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--brand);text-decoration:none}
+.yp-profile{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.yp-pf-field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink2);min-width:0}
+.yp-pf-field input,.yp-pf-field select{width:100%;height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:600}
+@media(max-width:560px){.yp-profile{grid-template-columns:1fr}}
+.yp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.yp-chip{height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.yp-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+
+/* 정책 카드 */
+.yp-card{margin-top:14px;padding:18px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.yp-card.no{background:var(--panel)}
+.yp-badges{display:flex;flex-wrap:wrap;gap:6px}
+.yp-badge{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--brand-soft);color:var(--ink2)}
+.yp-badge.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.yp-badge.ask{background:var(--ask-bg);color:var(--ask-ink)}
+.yp-badge.no,.yp-badge.closed{background:var(--no-bg);color:var(--no-ink)}
+.yp-card-title{margin:10px 0 2px;font-size:17px;font-weight:800;letter-spacing:-0.02em;line-height:1.35}
+.yp-card-meta{margin:0;font-size:13px;color:var(--ink3)}
+.yp-card-summary{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--ink2)}
+.yp-near{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--brand-soft);font-size:13.5px;font-weight:700}
+.yp-cond{margin-top:12px}
+.yp-cond-title{margin:0 0 4px;font-size:12.5px;font-weight:800;color:var(--ink2)}
+.yp-cond ul,.yp-docs ul{margin:0;padding:0;list-style:none}
+.yp-cond li{display:flex;gap:8px;padding:5px 0;font-size:14px;line-height:1.5}
+.yp-cond li small{color:var(--ink3);font-size:12.5px}
+.yp-cond-icon{flex:none}
+.yp-docs{margin-top:12px}.yp-docs li{font-size:13.5px;color:var(--ink2);padding:3px 0}
+.yp-skip,.yp-trust{margin:10px 0 0;font-size:12.5px;color:var(--ink3)}
+.yp-trust{color:var(--ok-ink);font-weight:700}
+.yp-reasons{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.yp-reasons li{padding:4px 10px;border-radius:99px;font-size:12px;background:var(--brand-soft);color:var(--ink2)}
+.yp-reasons li.is-match{background:var(--ok-bg);color:var(--ok-ink)}
+.yp-reasons li.is-unknown{background:var(--ask-bg);color:var(--ask-ink)}
+.yp-reasons li.is-mismatch{background:var(--no-bg);color:var(--no-ink)}
+.yp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.yp-link{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer}
+.yp-link.primary{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.yp-link:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.yp-more{margin-top:16px}.yp-more>summary{cursor:pointer;padding:10px 4px;font-size:14px;font-weight:700;color:var(--ink2)}
+.yp-evidence{margin-top:14px;font-size:13px}.yp-evidence summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.yp-evidence blockquote{margin:8px 0;padding-left:10px;border-left:3px solid var(--line);color:var(--ink3);font-size:13px}
+
+/* ===== 유스픽에서 가져온 시뮬레이터·캘린더 (범위: #ypApp) ===== */
+#ypApp .muted{color:var(--mute);font-size:14.5px}
+#ypApp .error{background:var(--warn-bg);border-radius:12px;padding:10px 14px;font-size:13.5px}
+#ypApp #progress{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;margin:14px 0 0;padding:0}
+#ypApp #progress li{border-top:4px solid var(--line);padding-top:6px;font-size:12.5px;color:var(--mute)}
+#ypApp #progress li.done{border-color:var(--brand)}
+#ypApp #progress li[aria-current]{border-color:var(--brand);color:var(--ink);font-weight:700}
+#ypApp .field{display:block;margin-top:18px;font-size:14px;font-weight:700}
+#ypApp .field input,#ypApp .field select{width:100%;min-width:0;height:52px;margin-top:6px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:17px;font-weight:600}
+#ypApp .unit{display:flex;align-items:center;gap:10px;color:var(--mute)}
+#ypApp .unit input{flex:1;color:var(--ink);margin-top:6px}
+#ypApp input:focus-visible,#ypApp select:focus-visible,#ypApp button:focus-visible,#ypApp summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#ypApp .actions button,#ypApp .cal-filter button,#ypApp .cal-nav,#ypApp .cal-today,#ypApp .cal-ics button{height:48px;padding:0 20px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+#ypApp button.primary{flex:1;background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+#ypApp button:disabled{opacity:.4;cursor:default}
+#ypApp button.link{height:auto;padding:0;border:0;background:none;color:var(--brand);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+#ypApp .actions{display:flex;gap:10px;margin-top:26px}
+#ypApp .result{margin-top:20px;padding:20px;border-radius:18px;background:var(--brand-soft)}
+#ypApp .big{font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--brand);margin:2px 0}
+#ypApp .legend{margin-top:8px;font-size:13px;color:var(--mute)}
+#ypApp .card{margin-top:14px;padding:18px;border:1.5px solid var(--line);border-radius:18px;background:var(--card)}
+#ypApp .card.no{background:var(--panel)}
+#ypApp .badges{display:flex;flex-wrap:wrap;gap:6px}
+#ypApp .badge{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--brand-soft);color:var(--sub)}
+#ypApp .badge.ok{background:var(--ok-bg);color:var(--ok-ink)}
+#ypApp .badge.ask{background:var(--ask-bg);color:var(--ask-ink)}
+#ypApp .badge.no,#ypApp .badge.closed{background:var(--no-bg);color:var(--no-ink)}
+#ypApp .card h3{margin:10px 0 0;font-size:17px}
+#ypApp .summary{margin-top:8px;font-size:14px;color:var(--sub)}
+#ypApp .near{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px;font-weight:700}
+#ypApp .conditions{list-style:none;margin:12px 0 0;padding:0}
+#ypApp .conditions li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+#ypApp .conditions strong{display:block;font-size:14.5px}
+#ypApp .conditions small{display:block;color:var(--mute);font-size:12.5px}
+#ypApp blockquote{margin:5px 0;padding-left:10px;border-left:3px solid var(--line);color:var(--mute);font-size:13px}
+#ypApp .conditions a{font-size:13px;font-weight:700;color:var(--brand)}
+#ypApp .estimate{vertical-align:middle;padding:3px 10px;border-radius:99px;background:var(--ask-bg);color:var(--ask-ink);font-size:12px;letter-spacing:0}
+#ypApp .chart-card{margin-top:14px;padding:14px 12px;border:1.5px solid var(--line);border-radius:18px;background:var(--card)}
+#ypApp .chart-legend{display:flex;flex-wrap:wrap;gap:16px;margin:0 4px 4px;font-size:13px;color:var(--sub)}
+#ypApp i.plus,#ypApp i.base{display:inline-block;width:20px;margin-right:6px;vertical-align:middle;border-top:3px solid var(--brand)}
+#ypApp i.base{border-top:3px dashed var(--base)}
+#ypApp i.goal{display:inline-block;width:20px;margin-right:6px;vertical-align:middle;border-top:1.5px solid var(--ink)}
+#ypApp #chart{position:relative}
+#ypApp #chart svg{display:block;touch-action:pan-y}
+#ypApp .grid{stroke:var(--line)}
+#ypApp .tick{fill:var(--mute);font-size:11px}
+#ypApp .goal{stroke:var(--ink);stroke-width:1}
+#ypApp .line{fill:none;stroke-width:2.5;stroke-linejoin:round}
+#ypApp .line.plus{stroke:var(--brand)}
+#ypApp .line.base{stroke:var(--base);stroke-dasharray:6 5}
+#ypApp .dot{stroke:var(--card);stroke-width:2}
+#ypApp .dot.plus{fill:var(--brand)}
+#ypApp .dot.base{fill:var(--base)}
+#ypApp .end-label{fill:var(--ink);font-size:12px;font-weight:800;paint-order:stroke;stroke:var(--card);stroke-width:4}
+#ypApp .cross{stroke:var(--mute);stroke-dasharray:2 3}
+#ypApp .tip{position:absolute;top:44px;pointer-events:none;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 8px 24px rgba(20,20,40,.14);font-size:12.5px;white-space:nowrap}
+#ypApp details{margin:8px 4px 0;font-size:13px}
+#ypApp summary{cursor:pointer;color:var(--mute)}
+#ypApp table{width:100%;margin-top:8px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#ypApp th,#ypApp td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right}
+#ypApp th:first-child,#ypApp td:first-child{text-align:left}
+#ypApp .toggle{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:10px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer}
+#ypApp .toggle strong,#ypApp .toggle small{display:block}
+#ypApp .toggle strong{font-size:15px}
+#ypApp .toggle small{font-size:13px;color:var(--mute)}
+#ypApp .toggle small.warn{color:var(--ask-ink)}
+#ypApp .toggle input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:48px;height:28px;border-radius:99px;background:#c9cad4;cursor:pointer;transition:background .2s}
+#ypApp .toggle input::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+#ypApp .toggle input:checked{background:var(--brand)}
+#ypApp .toggle input:checked::after{transform:translateX(20px)}
+#ypApp .assume ul{padding-left:18px;font-size:13.5px;color:var(--sub)}
+#ypApp details.more{margin-top:14px;font-size:14px}
+#ypApp details.more>summary{padding:12px 4px;font-weight:700;color:var(--sub)}
+#ypApp details.more>ul{padding-left:18px;color:var(--sub);font-size:13px}
+#ypApp .caveat{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--warn-bg);color:var(--warn-ink);font-size:13.5px;font-weight:600}
+#ypApp .group{margin:22px 0 2px;font-size:15px;color:var(--sub)}
+/* 캘린더 */
+#ypApp .cal-filter{display:flex;gap:8px;margin-top:16px}
+#ypApp .cal-filter button{height:38px;padding:0 16px;font-size:14px}
+#ypApp .cal-filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+#ypApp .cal-empty{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px}
+#ypApp .cal-card{margin-top:16px;padding:12px 10px 14px;border:1.5px solid var(--line);border-radius:18px;background:var(--card)}
+#ypApp .cal-head{display:flex;align-items:center;gap:6px;padding:0 4px 8px}
+#ypApp .cal-head h2{flex:1;margin:0;font-size:17px;text-align:center}
+#ypApp .cal-nav,#ypApp .cal-today{height:36px;padding:0 12px;font-size:15px}
+#ypApp .cal-nav{width:36px;padding:0}
+#ypApp .cal-today{font-size:13px}
+#ypApp .cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);font-size:12px;color:var(--mute);text-align:center;padding-bottom:4px;border-bottom:1px solid var(--line)}
+#ypApp .cal-weekdays span:first-child{color:#c0392b}
+#ypApp .cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:min-content;row-gap:3px;min-height:74px;padding:4px 0 6px;border-bottom:1px solid var(--line)}
+#ypApp .cal-week:last-of-type{border-bottom:0}
+#ypApp .cal-day{grid-row:1;justify-self:center;width:24px;height:24px;border-radius:50%;font-size:12.5px;line-height:24px;text-align:center;font-variant-numeric:tabular-nums}
+#ypApp .cal-day.other{color:var(--mute);opacity:.5}
+#ypApp .cal-day.today{background:var(--brand);color:#fff;font-weight:800}
+#ypApp .cal-bar{display:flex;align-items:center;gap:4px;min-width:0;height:22px;margin:0 -1px;padding:0 6px;border:0;border-radius:0;background:var(--ok-bg);color:var(--ok-ink);font:inherit;font-size:11.5px;font-weight:700;text-align:left;cursor:pointer}
+#ypApp .cal-bar.starts{margin-left:3px;border-top-left-radius:7px;border-bottom-left-radius:7px}
+#ypApp .cal-bar.ends{margin-right:3px;border-top-right-radius:7px;border-bottom-right-radius:7px}
+#ypApp .cal-bar.upcoming{background:var(--brand-soft);color:var(--sub)}
+#ypApp .cal-bar-title{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#ypApp .cal-bar-dday{flex:none;padding:0 5px;border-radius:99px;background:#9b1c1c;color:#fff;font-size:10.5px}
+#ypApp .cal-more{grid-column:1 / span 7;padding-left:6px;font-size:11.5px;color:var(--mute)}
+#ypApp .cal-note{margin-top:10px;text-align:center;font-size:13px;color:var(--mute)}
+#ypApp .cal-ics{margin-top:14px}
+#ypApp .cal-ics button{width:100%}
+#ypApp .cal-ics p{margin-top:8px;font-size:13px}
+#ypApp .cal-list h2 small{font-size:13px;font-weight:600;color:var(--mute)}
+#ypApp .cal-list h2{font-size:18px;margin:28px 0 10px}
+#ypApp .cal-item{display:flex;gap:10px;margin-top:12px;padding:14px 14px 14px 8px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);scroll-margin-top:130px;transition:background .4s}
+#ypApp .cal-item.flash{background:var(--soft)}
+#ypApp .cal-item-body{flex:1;min-width:0}
+#ypApp .cal-item h3{margin:6px 0 0;font-size:16px}
+#ypApp .cal-item .muted{font-size:13.5px}
+#ypApp .cal-item details{margin:6px 0 0}
+#ypApp .cal-item details a{display:inline-block;margin-top:8px;font-weight:700;color:var(--brand)}
+#ypApp .cal-star{flex:none;width:40px;height:40px;padding:0;border:0;background:none;font-size:22px;line-height:1;color:var(--mute);cursor:pointer}
+#ypApp .cal-star[aria-pressed="true"]{color:#f0a500}
+#ypApp .cal-range{align-self:center;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+#ypApp .cal-docs{margin-top:6px;padding-left:18px;font-size:13px;color:var(--sub)}
+#ypApp .cal-closed{margin:24px 0 0;font-size:14px}
+#ypApp .cal-closed .cal-item{opacity:.75}
+#ypApp h1{font-size:26px;letter-spacing:-.03em;margin:14px 0 8px}
+@media(max-width:560px){#ypApp .actions{flex-wrap:wrap}}
+
+.yp-badge.verify{background:transparent;border:1px solid var(--line);color:var(--ink3)}
+.yp-badge.verify.confirmed{color:var(--ok-ink);border-color:var(--ok-ink)}
+.yp-badge.verify.mismatch{color:var(--no-ink);border-color:var(--no-ink)}
+.yp-badge.verify.partial{color:var(--ask-ink);border-color:var(--ask-ink)}
+.yp-verify{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--panel);font-size:12.5px;line-height:1.6}
+.yp-verify ul{margin:0;padding-left:16px;color:var(--ink2)}
+.yp-verify.mismatch{background:var(--no-bg)}
+.yp-verify.mismatch ul,.yp-verify.mismatch .yp-cond-title{color:var(--no-ink)}
+#ypApp .notreflected{margin-top:8px;font-size:12.5px;color:var(--mute)}
