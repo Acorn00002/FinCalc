@@ -192,7 +192,7 @@ body:not([data-view="home"]) .y-hero{display:none}
 #ypApp .cal-docs{margin-top:6px;padding-left:18px;font-size:13px;color:var(--sub)}
 #ypApp .cal-closed{margin:24px 0 0;font-size:14px}
 #ypApp .cal-closed .cal-item{opacity:.75}
-#ypApp h1{font-size:26px;letter-spacing:-.03em;margin:14px 0 8px}
+#ypApp h1:not(.y-title){font-size:26px;letter-spacing:-.03em;margin:14px 0 8px}
 @media(max-width:560px){#ypApp .actions{flex-wrap:wrap}}
 
 .yp-badge.verify{background:transparent;border:1px solid var(--line);color:var(--ink3)}
